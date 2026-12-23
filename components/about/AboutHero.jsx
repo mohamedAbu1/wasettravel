@@ -55,7 +55,7 @@ export default function AboutHero() {
           className="about-hero__media relative h-80 w-full overflow-hidden rounded-[1.5rem] shadow-2xl lg:h-[460px]"
         >
           <Image
-            src={catalog.hero}
+            src={catalog.aboutHero || catalog.hero}
             alt="Travelers exploring Egypt with Waset Travel"
             fill
             quality={75}

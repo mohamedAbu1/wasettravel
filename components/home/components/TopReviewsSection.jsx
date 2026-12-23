@@ -1,7 +1,6 @@
 "use client";
-import { useReviews } from "@/context/ReviewsContext";
 import { useTheme } from "@/context/ThemeContext";
-import { FaArrowRight, FaCheckCircle, FaHeart, FaQuoteLeft, FaStar, FaUserCircle } from "react-icons/fa";
+import { FaArrowRight, FaCheckCircle, FaQuoteLeft, FaStar, FaUserCircle } from "react-icons/fa";
 import { motion } from "framer-motion";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -14,13 +13,41 @@ import DividerWithIcon from "@/components/layout/DividerWithIcon";
 import HomepageReviewComposer from "@/components/home/components/HomepageReviewComposer";
 
 export default function TopReviewsSection() {
-  const { allReviews, likes } = useReviews();
   const { theme } = useTheme();
   const { t } = useTranslation("home");
 
-  const safeReviews = Array.isArray(allReviews) ? allReviews : [];
+  const [homepageReviews, setHomepageReviews] = useState([]);
   const [expandedIds, setExpandedIds] = useState([]);
   const [isLargeScreen, setIsLargeScreen] = useState(false);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadHomepageReviews = async () => {
+      try {
+        const response = await fetch("/api/home-reviews", { cache: "no-store" });
+        const data = await response.json();
+        if (isMounted) setHomepageReviews(Array.isArray(data?.reviews) ? data.reviews : []);
+      } catch (error) {
+        console.error("Unable to load homepage reviews:", error);
+        if (isMounted) setHomepageReviews([]);
+      }
+    };
+
+    const handleCreatedReview = (event) => {
+      const review = event.detail;
+      if (review?.id) setHomepageReviews((previous) => [review, ...previous.filter((item) => item.id !== review.id)]);
+    };
+
+    loadHomepageReviews();
+    window.addEventListener("homepage-review-created", handleCreatedReview);
+    return () => {
+      isMounted = false;
+      window.removeEventListener("homepage-review-created", handleCreatedReview);
+    };
+  }, []);
+
+  const safeReviews = Array.isArray(homepageReviews) ? homepageReviews : [];
 
   useEffect(() => {
     const handleResize = () => {
@@ -31,27 +58,9 @@ export default function TopReviewsSection() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // ✅ حساب التعليقات الأكثر إعجابًا
-  const topLikedReviews = safeReviews
-    .map((rev) => ({
-      ...rev,
-      likesCount: likes[rev.id]?.count || 0,
-    }))
-    .filter((rev) => rev.likesCount > 0)
-    .sort((a, b) => b.likesCount - a.likesCount)
-    .slice(0, 5);
-
-  // ✅ لو ما فيش تعليقات عليها إعجابات → نعرض آخر 6 تعليقات
-  const fallbackReviews =
-    topLikedReviews.length > 0
-      ? topLikedReviews
-      : [...safeReviews]
-          .sort(
-            (a, b) =>
-              new Date(b.created_at).getTime() -
-              new Date(a.created_at).getTime(),
-          )
-          .slice(0, 6);
+  const fallbackReviews = [...safeReviews]
+    .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+    .slice(0, 6);
 
   const toggleExpand = (id) => {
     setExpandedIds((prev) =>
@@ -129,7 +138,7 @@ export default function TopReviewsSection() {
       <motion.div
         key={rev.id || idx}
         role="group"
-        aria-label={`Review card by ${rev.name || "Anonymous"} with ${rev.likesCount} likes`}
+        aria-label={`Homepage review by ${rev.name || "Anonymous"}`}
         tabIndex={0}
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -166,7 +175,6 @@ export default function TopReviewsSection() {
 
         <div className="home-review-card__footer">
           <span className="home-review-card__footer-label">A story worth sharing</span>
-          <span className="home-review-card__likes" aria-label={`${rev.likesCount} likes`}><FaHeart /> {rev.likesCount}</span>
         </div>
       </motion.div>
     );

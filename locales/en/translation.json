@@ -81,7 +81,27 @@
     "p6": "No 5-star reviews yet",
     "h6": "What Our Travelers Say",
     "Tripdetails": "Trip Details",
-    "reviews": "reviews"
+    "reviews": "reviews",
+    "shareYourExperience": "Share your experience",
+    "reviewPromptHome": "Tell future travelers about your journey",
+    "reviewPromptHomeHint": "Choose a trip you experienced, leave a rating, and share a helpful note with the WasetTravel community.",
+    "verifiedTravelerReview": "Reviews are linked to a WasetTravel journey",
+    "loginToComment": "Sign in to leave a comment",
+    "loginToCommentHint": "Your account keeps your review connected to the journey you experienced.",
+    "signInToComment": "Sign in to comment",
+    "selectJourneyToReview": "Which journey did you take?",
+    "chooseRating": "Your rating",
+    "stars": "star",
+    "writeYourComment": "Your comment",
+    "commentPlaceholder": "What made this journey memorable?",
+    "submitComment": "Publish comment",
+    "submittingComment": "Publishing...",
+    "reviewFormRequired": "Choose a journey, select a rating, and write a comment.",
+    "reviewFormError": "Your comment could not be published. Please try again.",
+    "reviewFormSuccess": "Thank you — your comment has been published.",
+    "loadingJourneys": "Loading journeys...",
+    "noJourneysAvailable": "No journeys available",
+    "noReviewsYetHome": "Be the first traveler to share a story from Egypt."
 
   },
   "trips": {

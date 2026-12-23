@@ -81,7 +81,27 @@
     "p6": "Noch keine 5-Sterne-Bewertungen",
     "h6": "Was unsere Reisenden sagen",
     "Tripdetails": "Reisedetails",
-        "reviews": "Bewertungen"
+        "reviews": "Bewertungen",
+    "shareYourExperience": "Teilen Sie Ihre Erfahrung",
+    "reviewPromptHome": "Erzählen Sie zukünftigen Reisenden von Ihrer Reise",
+    "reviewPromptHomeHint": "Wählen Sie eine Reise, geben Sie eine Bewertung ab und teilen Sie einen hilfreichen Hinweis mit der WasetTravel-Community.",
+    "verifiedTravelerReview": "Bewertungen sind mit einer WasetTravel-Reise verknüpft",
+    "loginToComment": "Anmelden, um einen Kommentar zu schreiben",
+    "loginToCommentHint": "Ihr Konto verbindet Ihre Bewertung mit der Reise, die Sie erlebt haben.",
+    "signInToComment": "Zum Kommentieren anmelden",
+    "selectJourneyToReview": "Welche Reise haben Sie gemacht?",
+    "chooseRating": "Ihre Bewertung",
+    "stars": "Stern",
+    "writeYourComment": "Ihr Kommentar",
+    "commentPlaceholder": "Was hat diese Reise unvergesslich gemacht?",
+    "submitComment": "Kommentar veröffentlichen",
+    "submittingComment": "Wird veröffentlicht...",
+    "reviewFormRequired": "Wählen Sie eine Reise, eine Bewertung und schreiben Sie einen Kommentar.",
+    "reviewFormError": "Der Kommentar konnte nicht veröffentlicht werden. Bitte versuchen Sie es erneut.",
+    "reviewFormSuccess": "Danke — Ihr Kommentar wurde veröffentlicht.",
+    "loadingJourneys": "Reisen werden geladen...",
+    "noJourneysAvailable": "Keine Reisen verfügbar",
+    "noReviewsYetHome": "Seien Sie der erste Reisende, der eine Ägypten-Geschichte teilt."
 
   },
   "trips": {

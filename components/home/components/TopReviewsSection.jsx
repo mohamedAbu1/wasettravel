@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import { format } from "date-fns";
 import { useState, useEffect } from "react";
 import DividerWithIcon from "@/components/layout/DividerWithIcon";
+import HomepageReviewComposer from "@/components/home/components/HomepageReviewComposer";
 
 export default function TopReviewsSection() {
   const { allReviews, likes } = useReviews();
@@ -30,8 +31,6 @@ export default function TopReviewsSection() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  if (!safeReviews.length) return null;
-
   // ✅ حساب التعليقات الأكثر إعجابًا
   const topLikedReviews = safeReviews
     .map((rev) => ({
@@ -46,7 +45,7 @@ export default function TopReviewsSection() {
   const fallbackReviews =
     topLikedReviews.length > 0
       ? topLikedReviews
-      : safeReviews
+      : [...safeReviews]
           .sort(
             (a, b) =>
               new Date(b.created_at).getTime() -
@@ -94,6 +93,8 @@ export default function TopReviewsSection() {
 
       <DividerWithIcon />
 
+      <HomepageReviewComposer />
+
       {fallbackReviews.length > 0 ? (
         isLargeScreen ? (
           // ✅ عرض Slider في الشاشات الكبيرة
@@ -108,7 +109,11 @@ export default function TopReviewsSection() {
             {fallbackReviews.map((rev, idx) => renderCard(rev, idx))}
           </div>
         )
-      ) : null}
+      ) : (
+        <div className="mt-8 w-full max-w-7xl rounded-2xl border border-dashed border-[var(--line)] bg-[var(--surface-raised)]/60 p-8 text-center text-sm text-[var(--muted)]">
+          {t("noReviewsYetHome")}
+        </div>
+      )}
     </section>
   );
 

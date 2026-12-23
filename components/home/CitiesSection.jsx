@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { resolveCityImage } from "@/lib/imageCatalog";
 import { normalizeNextImageSource } from "@/lib/publicImageUrl";
+import { normalizePublicCopy } from "@/lib/publicCopy";
 
 const imageUrl = (url, name) => {
   if (!url || typeof url !== "string" || !url.trim()) return resolveCityImage(name);
@@ -18,7 +19,7 @@ const imageUrl = (url, name) => {
 };
 
 function CityCard({ city, language, position, t }) {
-  const name = typeof city.name === "object" ? city.name?.[language] || city.name?.en || Object.values(city.name)[0] : city.name;
+  const name = normalizePublicCopy(typeof city.name === "object" ? city.name?.[language] || city.name?.en || Object.values(city.name)[0] : city.name);
   const { lang } = useLanguage();
   const href = `/${lang}/trips?city=${encodeURIComponent(name)}`;
 

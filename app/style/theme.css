@@ -343,6 +343,10 @@ html[data-site-theme="stone"] .stone-section a:not(.hero-primary-cta):not(.hero-
    The sections already use horizontal padding; matching the frame inset to
    that padding made headings appear flush against the visible border. */
 @media (max-width: 639px) {
+  html[data-site-theme="stone"] .trip-detail-hero__badge {
+    display: none;
+  }
+
   html[data-site-theme="stone"] .stone-section::before {
     inset: .75rem .7rem;
     border-radius: 1.25rem;
@@ -351,6 +355,23 @@ html[data-site-theme="stone"] .stone-section a:not(.hero-primary-cta):not(.hero-
   html[data-site-theme="stone"] .stone-section::after {
     top: 1.5rem;
     right: 1.15rem;
+  }
+}
+
+/* Keep the public page on one document scroll context at desktop sizes. The
+   hero used to create a second, nested scrollbar when its search panel was
+   only slightly taller than the viewport. */
+@media (min-width: 1024px) {
+  html[data-site-theme="stone"] .hero-split {
+    height: auto;
+    max-height: none;
+    min-height: 100svh;
+    overflow: visible;
+  }
+
+  html[data-site-theme="stone"] .hero-split-content {
+    min-height: 100svh;
+    overflow: visible;
   }
 }
 
@@ -1362,8 +1383,8 @@ html[data-site-theme="stone"] .hero-social-links__label {
 }
 html[data-site-theme="stone"] .hero-social-links__icon {
   display: grid;
-  width: 2.35rem;
-  height: 2.35rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   place-items: center;
   border: 1px solid rgba(224,184,115,.26);
@@ -1380,6 +1401,18 @@ html[data-site-theme="stone"] .hero-social-links__icon:hover {
   background: rgba(224,184,115,.16);
   color: #f0c979;
   box-shadow: 0 .45rem 1rem rgba(0,0,0,.18);
+}
+
+/* Keep compact icon and card actions comfortable for touch input. */
+html[data-site-theme="stone"] .stone-footer a[aria-label] {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+html[data-site-theme="stone"] .stone-card .stone-button {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Make the existing theme button change the public stone theme as well. */
@@ -1598,6 +1631,7 @@ html[data-site-theme="stone"][data-theme="dark"] .MuiDrawer-paper { background: 
 html[data-theme="light"] .trip-filter { box-shadow: 0 1.25rem 3rem rgba(88,58,29,.12); }
 @media (max-width: 1023px) { .trip-filter:not(.trip-filter--mobile-open) { display: none; } .trip-filter--mobile-only.trip-filter--mobile-open { display: block; } }
 .trips-filter-trigger { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.65rem; padding: .65rem .9rem; border: 1px solid var(--line); border-radius: .75rem; color: var(--foreground); background: var(--surface); font-size: .76rem; font-weight: 800; cursor: pointer; }
+.trips-filter-trigger { min-height: 2.75rem; }
 .trips-searchbar { display: flex; align-items: center; justify-content: space-between; gap: .8rem; width: 100%; padding: .65rem; border: 1px solid var(--line); border-radius: 1.05rem; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 .75rem 2rem rgba(51,35,19,.06); }
 .trips-searchbar__input { display: flex; align-items: center; gap: .7rem; min-width: 0; flex: 1; padding: 0 .55rem; color: var(--color); }
 .trips-searchbar__input input { width: 100%; min-height: 2.7rem; border: 0; outline: 0; color: var(--foreground); background: transparent; font-size: .84rem; }
@@ -1605,7 +1639,7 @@ html[data-theme="light"] .trip-filter { box-shadow: 0 1.25rem 3rem rgba(88,58,29
 .trips-searchbar__input button { display: grid; width: 1.8rem; height: 1.8rem; flex: 0 0 auto; place-items: center; border: 0; border-radius: 50%; color: var(--muted); background: transparent; cursor: pointer; }
 .trips-searchbar__input button:hover { color: var(--color); background: color-mix(in srgb, var(--color) 10%, transparent); }
 .trips-view-toggle { display: flex; gap: .25rem; padding: .25rem; border: 1px solid var(--line); border-radius: .8rem; background: color-mix(in srgb, var(--surface-raised) 72%, transparent); }
-.trips-view-toggle__button { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.2rem; padding: .45rem .7rem; border: 0; border-radius: .55rem; color: var(--muted); background: transparent; font-size: .7rem; font-weight: 800; cursor: pointer; }
+.trips-view-toggle__button { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: .45rem .7rem; border: 0; border-radius: .55rem; color: var(--muted); background: transparent; font-size: .7rem; font-weight: 800; cursor: pointer; }
 .trips-view-toggle__button.is-active { color: #251a10; background: var(--color); }
 .trips-card { border: 1px solid var(--line); background: var(--surface); box-shadow: 0 1rem 2.2rem rgba(51,35,19,.08); }
 .trips-card__duration { flex: 0 0 auto; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .62rem; white-space: nowrap; }

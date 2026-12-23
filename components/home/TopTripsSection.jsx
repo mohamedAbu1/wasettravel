@@ -15,6 +15,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { resolveTripImage } from "@/lib/imageCatalog";
 import { normalizeNextImageSource } from "@/lib/publicImageUrl";
 import { getAdultTripPrice } from "@/lib/tripPricing";
+import { normalizePublicCopy } from "@/lib/publicCopy";
 
 const MAX_TOP_TRIPS = 6;
 
@@ -60,7 +61,7 @@ const TopTripsSection = () => {
   if (!topTrips.length) return null;
 
   const TripCard = ({ trip, position }) => {
-    const title = trip.title?.[language] || trip.title?.en || "Untitled Trip";
+    const title = normalizePublicCopy(trip.title?.[language] || trip.title?.en || "Untitled Trip");
     const fallbackImage = resolveTripImage({
       title,
       cities: trip.cities?.map((city) => city?.name?.[language] || city?.name?.en || city?.name),

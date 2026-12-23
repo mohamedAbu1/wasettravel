@@ -115,7 +115,7 @@ export default function ContactPage() {
                     : "bg-[#fffaf3] border border-[#8f5d2e]/20 backdrop-blur-sm"
                 }`}
               >
-                <h2 className="mb-6 text-2xl font-bold sm:text-3xl">{t("h1")}</h2>
+                <h1 className="mb-6 text-2xl font-bold sm:text-3xl">{t("h1")}</h1>
                 <DividerWithIcon />
                 <p className="mb-6 opacity-80">{t("p1")}</p>
                 <div className="space-y-4">

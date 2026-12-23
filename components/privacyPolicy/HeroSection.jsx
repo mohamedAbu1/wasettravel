@@ -27,23 +27,23 @@ export default function HeroSection({ themeName, theme }) {
         className="object-cover brightness-75"
       />
 
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <motion.h1
+      <div aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center text-center">
+        <motion.p
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
           className={`${theme.title} text-5xl px-6 py-3 rounded-md shadow-lg`}
         >
           WASET TRAVEL
-        </motion.h1>
-        <motion.h2
+        </motion.p>
+        <motion.p
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2 }}
           className={`${theme.pictext} mt-4 text-4xl md:text-4xl`}
         >
           {t("title")}
-        </motion.h2>
+        </motion.p>
       </div>
     </div>
   );

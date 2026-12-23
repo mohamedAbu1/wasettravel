@@ -8,6 +8,7 @@ const DISMISS_KEY = "wasettravel-pwa-install-dismissed";
 export default function PWARegistration() {
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [showInstructions, setShowInstructions] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
@@ -22,10 +23,12 @@ export default function PWARegistration() {
     if (document.readyState === "complete") registerServiceWorker();
     else window.addEventListener("load", registerServiceWorker, { once: true });
 
+    const isStandalone = window.matchMedia?.("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (!isStandalone && window.sessionStorage.getItem(DISMISS_KEY) !== "1") setIsVisible(true);
+
     const handleInstallPrompt = (event) => {
       event.preventDefault();
       setInstallPrompt(event);
-      if (window.sessionStorage.getItem(DISMISS_KEY) !== "1") setIsVisible(true);
     };
     const handleInstalled = () => {
       setInstallPrompt(null);
@@ -42,9 +45,14 @@ export default function PWARegistration() {
     };
   }, []);
 
-  if (!isVisible || !installPrompt) return null;
+  if (!isVisible) return null;
 
   const installApp = async () => {
+    if (!installPrompt) {
+      setShowInstructions(true);
+      return;
+    }
+
     const prompt = installPrompt;
     setIsVisible(false);
     setInstallPrompt(null);
@@ -63,15 +71,22 @@ export default function PWARegistration() {
         <FaDownload />
       </div>
       <div className="pwa-install-prompt__copy">
-        <strong>Install WasetTravel</strong>
+        <strong>{installPrompt ? "Install WasetTravel" : "Get the WasetTravel app"}</strong>
         <span>Book Egypt journeys faster from your home screen.</span>
       </div>
       <button type="button" className="pwa-install-prompt__install" onClick={installApp}>
-        Install
+        {installPrompt ? "Install" : "Get the app"}
       </button>
       <button type="button" className="pwa-install-prompt__dismiss" onClick={dismissPrompt} aria-label="Dismiss install prompt">
         <FaTimes aria-hidden="true" />
       </button>
+      {showInstructions ? (
+        <div className="pwa-install-prompt__instructions">
+          <strong>How to add it</strong>
+          <span>Android: open the browser menu and choose “Install app” or “Add to Home screen”.</span>
+          <span>iPhone: in Safari, tap Share, then “Add to Home Screen”.</span>
+        </div>
+      ) : null}
     </aside>
   );
 }

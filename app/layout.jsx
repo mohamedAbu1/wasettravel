@@ -2,6 +2,7 @@
 import "./style/globals.css";
 import Providers from "./providers";
 import { headers } from "next/headers";
+import PWARegistration from "@/components/pwa/PWARegistration";
 
 export const metadata = {
   metadataBase: new URL("https://wasettravel.com"),
@@ -27,7 +28,19 @@ export const metadata = {
     images: ["/iamges/pexels-alexazabache-3185480.webp"],
   },
   verification: { google: "google49366a773d42ea4a" },
-  icons: { icon: "/HomePageImage/apple-touch-icon.png", apple: "/HomePageImage/apple-touch-icon.png" },
+  icons: {
+    icon: [
+      { url: "/icons/wasettravel-icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/wasettravel-icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/wasettravel-icon-180.png", sizes: "180x180", type: "image/png" }],
+  },
+  appleWebApp: {
+    capable: true,
+    title: "WasetTravel",
+    statusBarStyle: "black-translucent",
+  },
+  formatDetection: { telephone: false },
   robots: {
     index: true,
     follow: true,
@@ -55,7 +68,10 @@ export default async function RootLayout({ children, params }) {
     <html lang={locale} data-site-theme="stone" suppressHydrationWarning>
       <body>
         <a href="#main-content-root" className="skip-link">Skip to content</a>
-        <Providers><div id="main-content-root" tabIndex={-1}>{children}</div></Providers>
+        <Providers>
+          <div id="main-content-root" tabIndex={-1}>{children}</div>
+          <PWARegistration />
+        </Providers>
       </body>
     </html>
   );

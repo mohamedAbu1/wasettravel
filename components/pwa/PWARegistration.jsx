@@ -62,7 +62,6 @@ export default function PWARegistration() {
       try {
         await navigator.share({
           title: "WasetTravel",
-          text: "Add WasetTravel to your Home Screen",
           url: window.location.href,
         });
       } catch (error) {
@@ -101,7 +100,7 @@ export default function PWARegistration() {
         <strong>{isIOS ? "Add WasetTravel to Home Screen" : "Install WasetTravel"}</strong>
         <span>
           {isIOS
-            ? "Open the share menu and choose Add to Home Screen."
+            ? "Tap View More, choose Add to Home Screen, then tap Add."
             : canInstall
             ? "Book Egypt journeys faster from your home screen."
             : isAndroid
@@ -115,9 +114,9 @@ export default function PWARegistration() {
           className="pwa-install-prompt__install"
           onClick={installApp}
           disabled={isInstalling}
-          aria-label={isIOS ? "Add WasetTravel to Home Screen" : "Install app"}
+          aria-label={isIOS ? "Open the iPhone share menu" : "Install app"}
         >
-          {isIOS ? "Add to Home Screen" : isInstalling ? "Opening…" : "Install app"}
+          {isIOS ? "Open share menu" : isInstalling ? "Opening…" : "Install app"}
         </button>
       ) : null}
       <button type="button" className="pwa-install-prompt__dismiss" onClick={dismissPrompt} aria-label="Dismiss install prompt">

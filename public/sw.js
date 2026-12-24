@@ -1,11 +1,11 @@
-const CACHE_NAME = "wasettravel-shell-v1";
+const CACHE_NAME = "wasettravel-shell-v2";
 const APP_SHELL = [
   "/en",
   "/offline",
   "/manifest.webmanifest",
-  "/icons/wasettravel-icon-192.png",
-  "/icons/wasettravel-icon-512.png",
-  "/icons/wasettravel-icon-maskable-512.png",
+  "/icons/wasettravel-icon-3d-192.png",
+  "/icons/wasettravel-icon-3d-512.png",
+  "/icons/wasettravel-icon-3d-maskable-512.png",
 ];
 
 self.addEventListener("install", (event) => {

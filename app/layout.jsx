@@ -30,10 +30,10 @@ export const metadata = {
   verification: { google: "google49366a773d42ea4a" },
   icons: {
     icon: [
-      { url: "/icons/wasettravel-icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icons/wasettravel-icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/icons/wasettravel-icon-3d-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/wasettravel-icon-3d-512.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/icons/wasettravel-icon-180.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/icons/wasettravel-icon-3d-180.png", sizes: "180x180", type: "image/png" }],
   },
   appleWebApp: {
     capable: true,

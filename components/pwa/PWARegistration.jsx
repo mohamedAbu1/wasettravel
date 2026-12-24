@@ -93,12 +93,10 @@ export default function PWARegistration() {
         <img src="/icons/wasettravel-icon-3d-192.png" alt="" />
       </div>
       <div className="pwa-install-prompt__copy">
-        <strong>{isIOS ? "Add WasetTravel to Home Screen" : "Install WasetTravel"}</strong>
+        <strong>{isIOS ? "Install WasetTravel" : "Install WasetTravel"}</strong>
         <span>
           {isIOS
-            ? isSafari
-              ? "Use Safari's own Share menu, then choose Add to Home Screen."
-              : "Use this browser's Share menu, then choose Add to Home Screen."
+            ? "Share → Add to Home Screen"
             : canInstall
             ? "Book Egypt journeys faster from your home screen."
             : isAndroid
@@ -114,7 +112,7 @@ export default function PWARegistration() {
           disabled={isInstalling}
           aria-label={isIOS ? "Open the iPhone share menu" : "Install app"}
         >
-          {isIOS ? "View steps" : isInstalling ? "Opening…" : "Install app"}
+          {isIOS ? "Install" : isInstalling ? "Opening…" : "Install app"}
         </button>
       ) : null}
       <button type="button" className="pwa-install-prompt__dismiss" onClick={dismissPrompt} aria-label="Dismiss install prompt">
@@ -122,12 +120,8 @@ export default function PWARegistration() {
       </button>
       {isIOS && showIOSGuide ? (
         <div className="pwa-install-prompt__guide" role="status">
-          <strong>{isSafari ? "Install from Safari" : "Install from your browser"}</strong>
-          <ol>
-            <li>Open the browser's own Share button.</li>
-            <li>Scroll down, or tap <em>Edit Actions</em>.</li>
-            <li>Choose <em>Add to Home Screen</em>, then tap <em>Add</em>.</li>
-          </ol>
+          <strong>Tap Share, then Add to Home Screen</strong>
+          <span>If it is hidden, tap <em>Edit Actions</em> first.</span>
         </div>
       ) : null}
     </aside>

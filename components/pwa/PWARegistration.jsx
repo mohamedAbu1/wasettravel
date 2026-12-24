@@ -9,6 +9,7 @@ export default function PWARegistration() {
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isVisible, setIsVisible] = useState(false);
   const [showInstructions, setShowInstructions] = useState(false);
+  const [isIOS, setIsIOS] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
@@ -24,6 +25,8 @@ export default function PWARegistration() {
     else window.addEventListener("load", registerServiceWorker, { once: true });
 
     const isStandalone = window.matchMedia?.("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const isIOSDevice = /iPad|iPhone|iPod/.test(window.navigator.userAgent) || (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
+    setIsIOS(isIOSDevice);
     if (!isStandalone && window.sessionStorage.getItem(DISMISS_KEY) !== "1") setIsVisible(true);
 
     const handleInstallPrompt = (event) => {
@@ -48,6 +51,24 @@ export default function PWARegistration() {
   if (!isVisible) return null;
 
   const installApp = async () => {
+    if (isIOS) {
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share({
+            title: "WasetTravel",
+            text: "Add WasetTravel to your Home Screen",
+            url: window.location.href,
+          });
+        } catch (error) {
+          if (error?.name !== "AbortError") setShowInstructions(true);
+        }
+        return;
+      }
+
+      setShowInstructions(true);
+      return;
+    }
+
     if (!installPrompt) {
       setShowInstructions(true);
       return;
@@ -71,11 +92,11 @@ export default function PWARegistration() {
         <FaDownload />
       </div>
       <div className="pwa-install-prompt__copy">
-        <strong>{installPrompt ? "Install WasetTravel" : "Install the WasetTravel app"}</strong>
-        <span>Book Egypt journeys faster from your home screen.</span>
+        <strong>{isIOS ? "Add WasetTravel to Home Screen" : installPrompt ? "Install WasetTravel" : "Install the WasetTravel app"}</strong>
+        <span>{isIOS ? "Open the share menu and choose Add to Home Screen." : "Book Egypt journeys faster from your home screen."}</span>
       </div>
-      <button type="button" className="pwa-install-prompt__install" onClick={installApp} aria-label="Install app">
-        Install app
+      <button type="button" className="pwa-install-prompt__install" onClick={installApp} aria-label={isIOS ? "Add WasetTravel to Home Screen" : "Install app"}>
+        {isIOS ? "Add to Home Screen" : "Install app"}
       </button>
       <button type="button" className="pwa-install-prompt__dismiss" onClick={dismissPrompt} aria-label="Dismiss install prompt">
         <FaTimes aria-hidden="true" />

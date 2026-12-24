@@ -66,16 +66,16 @@ export default function PWARegistration() {
   };
 
   return (
-    <aside className="pwa-install-prompt" role="dialog" aria-label="Install WasetTravel">
+    <aside className="pwa-install-prompt" role="dialog" aria-label="Install WasetTravel app" aria-live="polite">
       <div className="pwa-install-prompt__icon" aria-hidden="true">
         <FaDownload />
       </div>
       <div className="pwa-install-prompt__copy">
-        <strong>{installPrompt ? "Install WasetTravel" : "Get the WasetTravel app"}</strong>
+        <strong>{installPrompt ? "Install WasetTravel" : "Install the WasetTravel app"}</strong>
         <span>Book Egypt journeys faster from your home screen.</span>
       </div>
-      <button type="button" className="pwa-install-prompt__install" onClick={installApp}>
-        {installPrompt ? "Install" : "Get the app"}
+      <button type="button" className="pwa-install-prompt__install" onClick={installApp} aria-label="Install app">
+        Install app
       </button>
       <button type="button" className="pwa-install-prompt__dismiss" onClick={dismissPrompt} aria-label="Dismiss install prompt">
         <FaTimes aria-hidden="true" />

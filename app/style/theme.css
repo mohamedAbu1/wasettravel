@@ -456,6 +456,18 @@ body {
 .pwa-install-prompt__install:disabled { cursor: wait; opacity: .7; }
 .pwa-install-prompt__dismiss { color: rgba(243, 231, 208, .7); background: transparent; }
 .pwa-install-prompt__dismiss:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.pwa-install-prompt__guide {
+  position: relative;
+  flex-basis: 100%;
+  padding-top: .65rem;
+  border-top: 1px solid rgba(224, 184, 115, .24);
+  color: rgba(243, 231, 208, .8);
+  font-size: .69rem;
+  line-height: 1.45;
+}
+.pwa-install-prompt__guide strong { display: block; margin-bottom: .25rem; color: #e0b873; }
+.pwa-install-prompt__guide ol { margin: 0; padding-left: 1.1rem; }
+.pwa-install-prompt__guide em { color: #f3e7d0; font-style: normal; }
 @media (max-width: 420px) {
   .pwa-install-prompt {
     display: grid;
@@ -468,6 +480,7 @@ body {
   .pwa-install-prompt__copy span { display: block; }
   .pwa-install-prompt__install { grid-column: 2 / 4; width: 100%; padding: 0 .65rem; }
   .pwa-install-prompt__dismiss { grid-column: 3; grid-row: 1; }
+  .pwa-install-prompt__guide { grid-column: 1 / -1; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }

@@ -10,18 +10,23 @@ export default function PWARegistration() {
   const [isVisible, setIsVisible] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
   const [isAndroid, setIsAndroid] = useState(false);
+  const [isSafari, setIsSafari] = useState(false);
+  const [showIOSGuide, setShowIOSGuide] = useState(false);
   const [isInstalling, setIsInstalling] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
 
     const isStandalone = window.matchMedia?.("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    const isIOSDevice = /iPad|iPhone|iPod/.test(window.navigator.userAgent) || (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
-    const isAndroidDevice = /Android/i.test(window.navigator.userAgent);
+    const userAgent = window.navigator.userAgent;
+    const isIOSDevice = /iPad|iPhone|iPod/.test(userAgent) || (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
+    const isAndroidDevice = /Android/i.test(userAgent);
+    const isSafariBrowser = /Safari/i.test(userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA/i.test(userAgent);
     const wasDismissed = window.sessionStorage.getItem(DISMISS_KEY) === "1";
 
     setIsIOS(isIOSDevice);
     setIsAndroid(isAndroidDevice);
+    setIsSafari(isSafariBrowser);
 
     const handleInstallPrompt = (event) => {
       event.preventDefault();
@@ -57,16 +62,7 @@ export default function PWARegistration() {
 
   const installApp = async () => {
     if (isIOS) {
-      if (typeof navigator.share !== "function") return;
-
-      try {
-        await navigator.share({
-          title: "WasetTravel",
-          url: window.location.href,
-        });
-      } catch (error) {
-        // Closing the native share sheet is an expected user action.
-      }
+      setShowIOSGuide(true);
       return;
     }
 
@@ -100,7 +96,9 @@ export default function PWARegistration() {
         <strong>{isIOS ? "Add WasetTravel to Home Screen" : "Install WasetTravel"}</strong>
         <span>
           {isIOS
-            ? "Tap View More, choose Add to Home Screen, then tap Add."
+            ? isSafari
+              ? "Use Safari's own Share menu, then choose Add to Home Screen."
+              : "Use this browser's Share menu, then choose Add to Home Screen."
             : canInstall
             ? "Book Egypt journeys faster from your home screen."
             : isAndroid
@@ -116,12 +114,22 @@ export default function PWARegistration() {
           disabled={isInstalling}
           aria-label={isIOS ? "Open the iPhone share menu" : "Install app"}
         >
-          {isIOS ? "Open share menu" : isInstalling ? "Opening…" : "Install app"}
+          {isIOS ? "View steps" : isInstalling ? "Opening…" : "Install app"}
         </button>
       ) : null}
       <button type="button" className="pwa-install-prompt__dismiss" onClick={dismissPrompt} aria-label="Dismiss install prompt">
         <FaTimes aria-hidden="true" />
       </button>
+      {isIOS && showIOSGuide ? (
+        <div className="pwa-install-prompt__guide" role="status">
+          <strong>{isSafari ? "Install from Safari" : "Install from your browser"}</strong>
+          <ol>
+            <li>Open the browser's own Share button.</li>
+            <li>Scroll down, or tap <em>Edit Actions</em>.</li>
+            <li>Choose <em>Add to Home Screen</em>, then tap <em>Add</em>.</li>
+          </ol>
+        </div>
+      ) : null}
     </aside>
   );
 }

@@ -468,6 +468,12 @@ body {
 .pwa-install-prompt__guide strong { display: block; margin-bottom: .1rem; color: #e0b873; }
 .pwa-install-prompt__guide span { display: block; }
 .pwa-install-prompt__guide em { color: #f3e7d0; font-style: normal; }
+.pwa-install-prompt__steps { display: flex; align-items: center; gap: .45rem; margin: .55rem 0 .35rem; }
+.pwa-install-prompt__step { display: flex; min-width: 0; flex: 1; align-items: center; gap: .45rem; color: #f3e7d0; font-size: .7rem; font-weight: 700; }
+.pwa-install-prompt__step-icon { display: grid !important; width: 2rem; height: 2rem; flex: 0 0 auto; place-items: center; border: 1px solid rgba(224, 184, 115, .4); border-radius: .65rem; color: #e0b873; background: rgba(224, 184, 115, .1); font-size: .9rem; }
+.pwa-install-prompt__step small { display: block; color: #e0b873; font-size: .55rem; letter-spacing: .08em; line-height: 1; text-transform: uppercase; }
+.pwa-install-prompt__step-arrow { flex: 0 0 auto; color: rgba(224, 184, 115, .7); font-size: .65rem; }
+.pwa-install-prompt__guide-note { color: rgba(243, 231, 208, .62); font-size: .63rem; }
 @media (max-width: 420px) {
   .pwa-install-prompt {
     display: grid;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FaTimes } from "react-icons/fa";
+import { FaChevronRight, FaHome, FaShareSquare, FaTimes } from "react-icons/fa";
 
 const DISMISS_KEY = "wasettravel-pwa-install-dismissed";
 
@@ -120,8 +120,19 @@ export default function PWARegistration() {
       </button>
       {isIOS && showIOSGuide ? (
         <div className="pwa-install-prompt__guide" role="status">
-          <strong>Tap Share, then Add to Home Screen</strong>
-          <span>If it is hidden, tap <em>Edit Actions</em> first.</span>
+          <strong>Two quick taps</strong>
+          <div className="pwa-install-prompt__steps" aria-label="iPhone installation steps">
+            <div className="pwa-install-prompt__step">
+              <span className="pwa-install-prompt__step-icon" aria-hidden="true"><FaShareSquare /></span>
+              <span><small>1</small>Share</span>
+            </div>
+            <FaChevronRight className="pwa-install-prompt__step-arrow" aria-hidden="true" />
+            <div className="pwa-install-prompt__step">
+              <span className="pwa-install-prompt__step-icon" aria-hidden="true"><FaHome /></span>
+              <span><small>2</small>Add to Home Screen</span>
+            </div>
+          </div>
+          <span className="pwa-install-prompt__guide-note">If hidden: tap <em>Edit Actions</em>.</span>
         </div>
       ) : null}
     </aside>

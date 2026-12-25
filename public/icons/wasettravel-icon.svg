@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
-  <title>WasetTravel app icon</title>
-  <rect width="512" height="512" rx="112" fill="#1b1713"/>
-  <rect x="38" y="38" width="436" height="436" rx="92" fill="none" stroke="#e0b873" stroke-width="10" opacity=".72"/>
-  <circle cx="256" cy="238" r="142" fill="#211a13" stroke="#e0b873" stroke-width="5" opacity=".96"/>
-  <path d="M145 180 181 322l42-96 33 76 34-76 41 96 36-142h-35l-21 82-27-66h-30l-27 66-22-82z" fill="#f3e7d0"/>
-  <path d="M151 355h210M190 378h132" fill="none" stroke="#e0b873" stroke-linecap="round" stroke-width="8"/>
-  <path d="M256 335v42M238 351h36" stroke="#e0b873" stroke-linecap="round" stroke-width="7"/>
-</svg>

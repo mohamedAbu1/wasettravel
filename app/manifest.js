@@ -3,20 +3,12 @@ export default function manifest() {
     name: "WasetTravel",
     short_name: "WasetTravel",
     description: "Curated Egypt journeys with local expertise.",
-    id: "/en",
     start_url: "/en",
-    scope: "/",
     display: "standalone",
-    orientation: "portrait-primary",
-    lang: "en",
-    dir: "ltr",
     background_color: "#11100e",
-    theme_color: "#1b1713",
-    categories: ["travel", "lifestyle"],
+    theme_color: "#11100e",
     icons: [
-      { src: "/icons/wasettravel-icon-3d-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: "/icons/wasettravel-icon-3d-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: "/icons/wasettravel-icon-3d-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: "/HomePageImage/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
   };
 }

@@ -54,10 +54,6 @@ export async function middleware(req) {
   if (
     url.pathname.startsWith("/_next") ||
     url.pathname.startsWith("/favicon.ico") ||
-    url.pathname.startsWith("/manifest.webmanifest") ||
-    url.pathname.startsWith("/sw.js") ||
-    url.pathname.startsWith("/icons") ||
-    url.pathname.startsWith("/offline") ||
     url.pathname.startsWith("/robots.txt") ||
     url.pathname.startsWith("/sitemap.xml") ||
     url.pathname === "/google49366a773d42ea4a.html" ||
